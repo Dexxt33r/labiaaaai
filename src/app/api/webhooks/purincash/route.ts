@@ -14,7 +14,7 @@ function validSignature(rawBody: string, signature: string, secret: string) {
 
 export async function POST(request: NextRequest) {
   const supabaseAdmin = getSupabaseAdmin();
-  if (!supabaseAdmin) return NextResponse.json({ error: "Supabase nÃ£o configurado." }, { status: 503 });
+  if (!supabaseAdmin) return NextResponse.json({ error: "Supabase is not configured." }, { status: 503 });
   const secret = process.env.PURINCASH_WEBHOOK_SECRET;
   const signature = request.headers.get("X-Webhook-Signature") ?? "";
   const webhookId = request.headers.get("X-Webhook-Id") ?? "";
@@ -29,7 +29,7 @@ export async function POST(request: NextRequest) {
   const rawBody = await request.text();
   if (Buffer.byteLength(rawBody, "utf8") > 65536) return NextResponse.json({ error: "Payload too large." }, { status: 413 });
   if (!validSignature(rawBody, signature, secret)) {
-    return NextResponse.json({ error: "Assinatura invalid." }, { status: 401 });
+    return NextResponse.json({ error: "Invalid signature." }, { status: 401 });
   }
 
   let event: {
@@ -42,7 +42,7 @@ export async function POST(request: NextRequest) {
   try {
     event = JSON.parse(rawBody);
   } catch {
-    return NextResponse.json({ error: "JSON invalid." }, { status: 400 });
+    return NextResponse.json({ error: "Invalid JSON." }, { status: 400 });
   }
 
   if (event.event !== "charge.paid") {
@@ -104,7 +104,7 @@ export async function POST(request: NextRequest) {
   }
 
   if (order.status !== "pending" && order.status !== "paid") {
-    return NextResponse.json({ error: "O pedido não está em um estado válido para liberação." }, { status: 409 });
+    return NextResponse.json({ error: "Order state is invalid for delivery." }, { status: 409 });
   }
 
   if (order.status === "pending") {
@@ -122,7 +122,7 @@ export async function POST(request: NextRequest) {
 
     if (updateError) {
       console.error("Webhook order update:", updateError.message);
-      return NextResponse.json({ error: "Não foi possível atualizar o pedido." }, { status: 500 });
+      return NextResponse.json({ error: "Could not update the order." }, { status: 500 });
     }
 
     // Outro webhook pode ter confirmado o mesmo pedido em paralelo.
@@ -133,12 +133,12 @@ export async function POST(request: NextRequest) {
         .eq("id", orderId)
         .maybeSingle();
       if (latestError || latestOrder?.status !== "paid") {
-        return NextResponse.json({ error: "Não foi possível confirmar o estado final do pedido." }, { status: 409 });
+        return NextResponse.json({ error: "Could not confirm final order state." }, { status: 409 });
       }
     }
   }
 
-  // Claim atômico com lease: uma execução interrompida pode ser retomada após 2 minutos.
+  // Atomic claim with lease; interrupted delivery can be retried after two minutes.
   if (!order.delivered_at) {
     const claimTime = new Date().toISOString();
     const claimExpiry = new Date(Date.now() - 2 * 60 * 1000).toISOString();
