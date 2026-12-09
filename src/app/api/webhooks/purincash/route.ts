@@ -1,4 +1,4 @@
-﻿import { NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { getSupabaseAdmin } from "@/lib/server/supabase-admin";
 import { createDeliveryToken, hashDeliveryToken, sendDeliveryEmail } from "@/lib/server/delivery";
@@ -24,9 +24,12 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Webhook not configured." }, { status: 503 });
   }
 
+  const contentLength = Number(request.headers.get("content-length") ?? 0);
+  if (contentLength > 65536) return NextResponse.json({ error: "Payload too large." }, { status: 413 });
   const rawBody = await request.text();
+  if (Buffer.byteLength(rawBody, "utf8") > 65536) return NextResponse.json({ error: "Payload too large." }, { status: 413 });
   if (!validSignature(rawBody, signature, secret)) {
-    return NextResponse.json({ error: "Assinatura invÃ¡lida." }, { status: 401 });
+    return NextResponse.json({ error: "Assinatura invalid." }, { status: 401 });
   }
 
   let event: {
@@ -39,7 +42,7 @@ export async function POST(request: NextRequest) {
   try {
     event = JSON.parse(rawBody);
   } catch {
-    return NextResponse.json({ error: "JSON invÃ¡lido." }, { status: 400 });
+    return NextResponse.json({ error: "JSON invalid." }, { status: 400 });
   }
 
   if (event.event !== "charge.paid") {
@@ -53,11 +56,11 @@ export async function POST(request: NextRequest) {
   try {
     metadata = JSON.parse(event.metadata ?? "{}");
   } catch {
-    return NextResponse.json({ error: "Metadata invÃ¡lida." }, { status: 400 });
+    return NextResponse.json({ error: "Metadata invalid." }, { status: 400 });
   }
   const orderId = metadata.orderId;
   if (!orderId || !/^[0-9a-f-]{36}$/i.test(orderId)) {
-    return NextResponse.json({ error: "Pedido nÃ£o identificado." }, { status: 400 });
+    return NextResponse.json({ error: "Order not identified." }, { status: 400 });
   }
 
   const apiKey = process.env.PURINCASH_API_KEY;
@@ -73,7 +76,7 @@ export async function POST(request: NextRequest) {
     }
   );
   if (!confirmResponse.ok) {
-    return NextResponse.json({ error: "NÃ£o foi possÃ­vel confirmar a cobranÃ§a na PurinCash." }, { status: 502 });
+    return NextResponse.json({ error: "Could not confirm the charge with PurinCash." }, { status: 502 });
   }
 
   const confirmed = await confirmResponse.json();
@@ -82,7 +85,7 @@ export async function POST(request: NextRequest) {
     confirmed.paymentId !== event.paymentId ||
     Number(confirmed.amountCents) !== Number(event.amountCents)
   ) {
-    return NextResponse.json({ error: "Pagamento nÃ£o corresponde ao pedido." }, { status: 409 });
+    return NextResponse.json({ error: "Payment does not match the order." }, { status: 409 });
   }
 
   const { data: order, error: orderError } = await supabaseAdmin
@@ -95,9 +98,9 @@ export async function POST(request: NextRequest) {
     console.error("Webhook order lookup:", orderError.message);
     return NextResponse.json({ error: "Erro ao localizar pedido." }, { status: 500 });
   }
-  if (!order) return NextResponse.json({ error: "Pedido nÃ£o encontrado." }, { status: 404 });
+  if (!order) return NextResponse.json({ error: "Order not found." }, { status: 404 });
   if (order.purincash_payment_id !== event.paymentId || Number(order.amount_cents) !== Number(confirmed.amountCents)) {
-    return NextResponse.json({ error: "CobranÃ§a nÃ£o corresponde ao pedido cadastrado." }, { status: 409 });
+    return NextResponse.json({ error: "Charge does not match the stored order." }, { status: 409 });
   }
 
   if (order.status !== "pending" && order.status !== "paid") {
@@ -149,7 +152,7 @@ export async function POST(request: NextRequest) {
       .maybeSingle();
     if (claimError) {
       console.error("Delivery claim error:", claimError.message);
-      return NextResponse.json({ error: "NÃ£o foi possÃ­vel reservar a entrega." }, { status: 500 });
+      return NextResponse.json({ error: "Could not reserve delivery." }, { status: 500 });
     }
 
     if (claim) {
@@ -176,7 +179,7 @@ export async function POST(request: NextRequest) {
           .update({ delivery_claimed_at: null })
           .eq("id", orderId);
         console.error("Delivery email error:", error);
-        return NextResponse.json({ error: "Pagamento confirmado; entrega por e-mail serÃ¡ repetida." }, { status: 500 });
+        return NextResponse.json({ error: "Payment confirmed; email delivery will be retried." }, { status: 500 });
       }
     }
   }
