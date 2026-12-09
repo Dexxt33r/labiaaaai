@@ -5,11 +5,14 @@ import {
   Check,
   ChevronDown,
   MessageCircle,
+  Eye,
+  Sparkles,
   ShieldCheck,
   X,
 } from "lucide-react";
 import LeadForm from "@/components/lead-form";
 import HeroVisual from "@/components/hero-visual";
+import ConversationLab from "@/components/conversation-lab";
 
 const painPoints = [
   "Você pensa no que falar, mas a hora passa e a conversa morre.",
@@ -41,8 +44,8 @@ const modules = [
   {
     n: "01",
     title: "Mentalidade & Presença",
-    desc: "A base de tudo: postura, linguagem corporal e segurança para chegar sem precisar provar nada.",
-    tags: ["Presença", "Postura", "Confiança"],
+    desc: "Como lidar com a timidez, ganhar confiança, cuidar da postura e iniciar conversas sem precisar provar nada.",
+    tags: ["Timidez", "Postura", "Confiança"],
   },
   {
     n: "02",
@@ -76,6 +79,10 @@ const faqs = [
   [
     "Isso ensina cantadas prontas?",
     "Não. A proposta é desenvolver repertório, leitura social e espontaneidade — não decorar frases ou manipular alguém.",
+  ],
+  [
+    "A IA funciona dentro do site?",
+    "O simulador desta página é uma demonstração interativa. O pacote inclui um prompt de treinador para usar em um assistente de IA compatível, com simulações e feedback. Não é um chat de IA integrado ao site.",
   ],
   [
     "Como recebo o material?",
@@ -113,6 +120,7 @@ export default function Home() {
         <div className="nav-links">
           <a href="#metodo">O método</a>
           <a href="#conteudo">Conteúdo</a>
+          <a href="#assistente">IA na prática</a>
           <a href="#oferta">Acesso</a>
         </div>
         <a className="nav-cta" href="#captura">
@@ -124,7 +132,7 @@ export default function Home() {
         <div className="hero-copy">
           <p className="hero-tag">
             <span className="pulse" aria-hidden="true" />
-            Comunicação é habilidade. Dá pra treinar.
+            Seu copiloto de conversa com IA
           </p>
           <h1>
             Menos roteiro.
@@ -134,9 +142,7 @@ export default function Home() {
             Converse com confiança.
           </h1>
           <p className="hero-sub">
-            O <strong>Código da Lábia</strong> é um guia prático para você puxar
-            assunto, manter conversas interessantes e criar conexões naturais —
-            pessoalmente e no digital, sem personagem e sem frases decoradas.
+            O <strong>Código da Lábia</strong> combina método prático e treinador com IA para ajudar você a responder mensagens, pensar em respostas para Stories, treinar conversas e desenvolver presença no presencial — com naturalidade, respeito e sem frases robóticas.
           </p>
           <div className="hero-actions">
             <a className="btn btn-primary" href="#oferta">
@@ -265,8 +271,7 @@ export default function Home() {
               </h2>
             </div>
             <p className="section-lead">
-              Quatro pilares práticos para aplicar no seu ritmo — em conversas
-              do dia a dia, encontros e mensagens.
+              Aprenda a lidar com a timidez, conversar no presencial e no digital, demonstrar interesse e construir conexões recíprocas — sem jogos para controlar a escolha de ninguém.
             </p>
           </div>
 
@@ -299,6 +304,22 @@ export default function Home() {
               <ArrowUpRight size={17} aria-hidden="true" />
             </a>
           </div>
+        </div>
+      </section>
+
+      <section className="section section-ai" id="assistente">
+        <div className="wrap">
+          <div className="section-head section-head-row ai-head">
+            <div><p className="section-label">Seu apoio antes de apertar enviar</p><h2>Não fique mais<br /><span className="accent">sem saber o que falar.</span></h2></div>
+            <p className="section-lead">Um copiloto de comunicação para organizar suas ideias, praticar respostas e ganhar confiança — sem fingir ser outra pessoa.</p>
+          </div>
+          <div className="ai-feature-grid">
+            <article className="ai-feature"><span className="ai-feature-number">01 / MENSAGENS</span><div className="ai-feature-icon"><MessageCircle size={22} /></div><h3>Ajuda para responder mensagens</h3><p>Entenda o contexto, organize o que quer dizer e encontre uma resposta natural — sem parecer desesperado, frio ou automático.</p><span className="ai-feature-example">“Ela mandou isso. Como posso responder do meu jeito?”</span></article>
+            <article className="ai-feature"><span className="ai-feature-number">02 / STORIES & FOTOS</span><div className="ai-feature-icon"><Eye size={22} /></div><h3>Ideias para responder Stories</h3><p>Use o contexto do que ela publicou para puxar um assunto específico, em vez de mandar sempre a mesma reação ou elogio genérico.</p><span className="ai-feature-example">“O que posso comentar sobre esse lugar/atividade?”</span></article>
+            <article className="ai-feature"><span className="ai-feature-number">03 / TREINO COMPLETO</span><div className="ai-feature-icon"><Sparkles size={22} /></div><h3>Uma IA para orientar sua comunicação</h3><p>Treine sua confiança, pratique convites, desenvolva presença e aprenda a criar conexões em que o interesse acontece dos dois lados.</p><span className="ai-feature-example">“Simule uma conversa comigo e avalie minha naturalidade.”</span></article>
+          </div>
+          <p className="ai-note">O pacote inclui um prompt de treinador para usar em um assistente de IA compatível. As sugestões são apoio para praticar — não garantem respostas, atração ou resultados de outra pessoa.</p>
+          <ConversationLab />
         </div>
       </section>
 
@@ -463,7 +484,7 @@ export default function Home() {
             LABIA<span>.</span>IA
           </Link>
           <p className="footer-tag">
-            Comunicação é prática. Presença é escolha.
+            Seu jeito de conversar, com mais clareza e confiança.
           </p>
           <small>© 2026 Labia.IA. Todos os direitos reservados.</small>
         </div>
