@@ -48,7 +48,7 @@ export default function ConversationLab() {
     if (!value) return "Escreva uma mensagem para receber uma orientaÃ§Ã£o demonstrativa.";
     if (value.length < 12) return "Sua mensagem estÃ¡ bem curta. Experimente incluir um detalhe do contexto para a conversa ter um ponto de partida.";
     if (/(responde|sumiu|fiz alguma coisa)/i.test(value)) return "AtenÃ§Ã£o ao tom: cobranÃ§as podem gerar pressÃ£o. Tente demonstrar interesse sem exigir uma resposta.";
-    if ((value.match(/\?/g) ?? []).length > 2) return "HÃ¡ vÃ¡rias perguntas de uma vez. Escolha uma pergunta aberta e compartilhe tambÃ©m algo seu.";
+    if (value.split("?").length - 1 > 2) return "Ha varias perguntas de uma vez. Escolha uma pergunta aberta e compartilhe tambem algo seu.";
     return "Boa base. Confira se a mensagem combina com o contexto, soa como vocÃª e deixa espaÃ§o para a outra pessoa responder no prÃ³prio ritmo.";
   }, [draft]);
 
