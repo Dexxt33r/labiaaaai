@@ -40,7 +40,7 @@ export async function sendDeliveryEmail(input: {
       subject: "Seu Código da Lábia está liberado",
       html: `<!doctype html><html><body style="margin:0;background:#09090b;color:#f4f1ec;font-family:Arial,sans-serif;padding:32px"><div style="max-width:560px;margin:auto;background:#151518;border:1px solid #303035;padding:32px"><p style="color:#ff642e;font-weight:bold;letter-spacing:2px">LABIA.IA</p><h1 style="font-size:28px">Seu acesso está liberado, ${safeName}.</h1><p style="color:#c7c2ba;line-height:1.7">O pagamento do <strong>Código da Lábia</strong> foi confirmado. Clique abaixo para baixar seu pacote completo de materiais.</p><p style="margin:28px 0"><a href="${input.downloadUrl}" style="background:#ff5a1f;color:#fff;text-decoration:none;padding:15px 22px;font-weight:bold;display:inline-block">BAIXAR MEU PRODUTO</a></p><p style="color:#aaa;font-size:13px;line-height:1.6">Guarde este e-mail. O link é pessoal; não compartilhe. Se precisar de ajuda, responda a esta mensagem.</p><p style="color:#777;font-size:12px">LABIA.IA · Presença. Conversa. Conexão.</p></div></body></html>`,
     }),
-    signal: AbortSignal.timeout(1800),
+    signal: AbortSignal.timeout(10000),
   });
 
   if (!response.ok) {
