@@ -15,6 +15,8 @@ import HeroVisual from "@/components/hero-visual";
 import ConversationLab from "@/components/conversation-lab";
 import ChatShowcase from "@/components/chat-showcase";
 import EntryConversationQuiz from "@/components/entry-conversation-quiz";
+import ProductPreview from "@/components/product-preview";
+import FunnelTracker from "@/components/funnel-tracker";
 
 const painPoints = [
   "Você pensa no que falar, mas a hora passa e a conversa morre.",
@@ -88,7 +90,7 @@ const faqs = [
   ],
   [
     "Como recebo o material?",
-    "Após a confirmação do pagamento, você recebe as instruções de acesso no canal informado no checkout.",
+    "Após a confirmação do PIX, o acesso ao pacote é liberado na tela e o link de download também é enviado para o e-mail informado.",
   ],
   [
     "E se eu não gostar?",
@@ -115,6 +117,7 @@ function FAQ() {
 export default function Home() {
   return (
     <main>
+      <FunnelTracker />
       <EntryConversationQuiz />
       <nav className="nav wrap" aria-label="Principal">
         <Link href="#" className="brand">
@@ -135,25 +138,23 @@ export default function Home() {
         <div className="hero-copy">
           <p className="hero-tag">
             <span className="pulse" aria-hidden="true" />
-            Seu copiloto de conversa com IA
+            CÓDIGO DA LÁBIA · PRESENCIAL + DIGITAL
           </p>
           <h1>
-            Menos roteiro.
+            Você sabe conversar com ela…
             <br />
-            <span className="accent">Mais presença.</span>
-            <br />
-            Converse com confiança.
+            <span className="accent">ou trava na hora de responder?</span>
           </h1>
           <p className="hero-sub">
-            O <strong>Código da Lábia</strong> combina método prático e treinador com IA para ajudar você a responder mensagens, pensar em respostas para Stories, treinar conversas e desenvolver presença no presencial — com naturalidade, respeito e sem frases robóticas.
+            Aprenda a começar conversas, responder Stories, sair do “não sei o que falar” e demonstrar interesse com mais naturalidade. Um método prático com exercícios e um treinador em formato de prompt de IA — sem cantadas decoradas ou promessas mágicas.
           </p>
           <div className="hero-actions">
-            <a className="btn btn-primary" href="#oferta">
-              Quero conhecer o método{" "}
+            <a className="btn btn-primary" href="#oferta" data-track="hero">
+              Ver o pacote por R$ 29,90{" "}
               <ArrowUpRight size={17} aria-hidden="true" />
             </a>
-            <a className="btn btn-ghost" href="#metodo">
-              Ver como funciona
+            <a className="btn btn-ghost" href="#conversas-exemplo">
+              Ver exemplos na prática
             </a>
           </div>
           <div className="hero-proof">
@@ -380,49 +381,15 @@ export default function Home() {
               aplicar. Sem enrolação, sem teoria vazia.
             </p>
             <ul className="included-list">
-              <li>
-                <Check size={16} aria-hidden="true" />
-                <span>
-                  <strong>E-book Código da Lábia</strong> — guia prático com os
-                  4 pilares
-                </span>
-              </li>
-              <li>
-                <Check size={16} aria-hidden="true" />
-                <span>
-                  <strong>Caderno de prática de 30 dias</strong> — exercícios diários e autoavaliação
-                </span>
-              </li>
-              <li>
-                <Check size={16} aria-hidden="true" />
-                <span>
-                  <strong>Caderno de situações + simulador com IA</strong> — exemplos comentados e treino guiado
-                </span>
-              </li>
+              <li><Check size={16} aria-hidden="true" /><span><strong>E-book Código da Lábia</strong> — os fundamentos de presença, abordagem e conversa.</span></li>
+              <li><Check size={16} aria-hidden="true" /><span><strong>Caderno de prática de 30 dias</strong> — exercícios e autoavaliação.</span></li>
+              <li><Check size={16} aria-hidden="true" /><span><strong>Caderno de situações</strong> — cenários do cotidiano e exemplos comentados.</span></li>
+              <li><Check size={16} aria-hidden="true" /><span><strong>Material complementar</strong> — apoio digital para consultar e praticar.</span></li>
+              <li><Check size={16} aria-hidden="true" /><span><strong>Prompt Treinador de Conversas com IA</strong> — para simulações e feedback em um assistente compatível.</span></li>
             </ul>
           </div>
 
-          <div className="product-stack">
-            <div className="book" aria-label="E-book Código da Lábia">
-              <div className="book-top">
-                LABIA.IA <span>GUIA PRÁTICO / VOL. 01</span>
-              </div>
-              <div className="book-title">
-                CÓDIGO
-                <br />
-                <span className="accent">DA LÁBIA</span>
-              </div>
-              <div className="book-bottom">PRESENÇA. CONVERSA. CONEXÃO.</div>
-              <div className="book-mark">L.</div>
-            </div>
-            <div className="included-note">
-              <MessageCircle size={18} aria-hidden="true" />
-              <div>
-                <b>Feito para aplicar</b>
-                <span>Leia, pratique e leve para conversas reais.</span>
-              </div>
-            </div>
-          </div>
+          <ProductPreview />
         </div>
       </section>
 
@@ -535,7 +502,7 @@ export default function Home() {
       </section>
 
       <footer className="footer">
-        <div className="wrap footer-inner">
+        <div className="mobile-buy-bar" aria-label="Comprar Código da Lábia"><div><strong>R$ 29,90</strong><span>pagamento único</span></div><a href="#captura" data-track="offer">Quero meu acesso <ArrowUpRight size={16} /></a></div>\n        <div className="wrap footer-inner">
           <Link href="#" className="brand">
             LABIA<span>.</span>IA
           </Link>
