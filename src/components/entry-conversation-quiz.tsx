@@ -46,7 +46,8 @@ export default function EntryConversationQuiz() {
   const [ready, setReady] = useState(false);
   const startedRef = useRef(false);
   const finished = step >= questions.length;
-  const yesCount = answers.filter(Boolean).length;\n  const historyStart = Math.max(0, answers.length - 2);
+  const yesCount = answers.filter(Boolean).length;
+  const historyStart = Math.max(0, answers.length - 2);
 
   useEffect(() => {
     try {
