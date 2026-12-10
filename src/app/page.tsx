@@ -384,7 +384,7 @@ export default function Home() {
               <li><Check size={16} aria-hidden="true" /><span><strong>E-book Código da Lábia</strong> — os fundamentos de presença, abordagem e conversa.</span></li>
               <li><Check size={16} aria-hidden="true" /><span><strong>Caderno de prática de 30 dias</strong> — exercícios e autoavaliação.</span></li>
               <li><Check size={16} aria-hidden="true" /><span><strong>Caderno de situações</strong> — cenários do cotidiano e exemplos comentados.</span></li>
-              <li><Check size={16} aria-hidden="true" /><span><strong>Material complementar</strong> — apoio digital para consultar e praticar.</span></li>
+              <li><Check size={16} aria-hidden="true" /><span><strong>Bônus: Simulador de Conversas com IA</strong> — material complementar para treinar situações e respostas.</span></li>
               <li><Check size={16} aria-hidden="true" /><span><strong>Prompt Treinador de Conversas com IA</strong> — para simulações e feedback em um assistente compatível.</span></li>
             </ul>
           </div>
