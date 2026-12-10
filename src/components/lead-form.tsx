@@ -1,6 +1,7 @@
 "use client";
 
-import { FormEvent, useEffect, useId, useState } from "react";
+import { FormEvent, useEffect, useId, useRef, useState } from "react";
+import { trackFunnelEvent } from "@/lib/analytics";
 import { ArrowUpRight, CheckCircle2, Copy, Download, LoaderCircle, ShieldCheck } from "lucide-react";
 
 type Checkout = {
@@ -18,6 +19,7 @@ export default function LeadForm() {
   const [error, setError] = useState("");
   const [checkout, setCheckout] = useState<Checkout | null>(null);
   const [copied, setCopied] = useState(false);
+  const paidTracked = useRef(false);
   const nameId = useId();
   const emailId = useId();
   const whatsappId = useId();
@@ -30,7 +32,13 @@ export default function LeadForm() {
       try {
         const response = await fetch(`/api/order-status?token=${encodeURIComponent(checkout.downloadToken)}`, { cache: "no-store" });
         const result = await response.json();
-        if (active && response.ok && result.paid) setState("paid");
+        if (active && response.ok && result.paid) {
+          setState("paid");
+          if (!paidTracked.current) {
+            paidTracked.current = true;
+            trackFunnelEvent("paid", { source: "pix_confirmation" });
+          }
+        }
       } catch {
         // A próxima verificação tenta novamente.
       }
