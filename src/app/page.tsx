@@ -14,6 +14,7 @@ import LeadForm from "@/components/lead-form";
 import HeroVisual from "@/components/hero-visual";
 import ConversationLab from "@/components/conversation-lab";
 import ChatShowcase from "@/components/chat-showcase";
+import EntryConversationQuiz from "@/components/entry-conversation-quiz";
 
 const painPoints = [
   "Você pensa no que falar, mas a hora passa e a conversa morre.",
@@ -114,6 +115,7 @@ function FAQ() {
 export default function Home() {
   return (
     <main>
+      <EntryConversationQuiz />
       <nav className="nav wrap" aria-label="Principal">
         <Link href="#" className="brand">
           LABIA<span>.</span>IA
