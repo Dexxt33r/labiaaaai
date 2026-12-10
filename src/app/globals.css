@@ -1943,3 +1943,40 @@ h2 {
 @media(max-width:900px){.lab{grid-template-columns:1fr}.lab-right{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.lab-right,.chat-showcase-grid{grid-template-columns:1fr}.presence-figure,.presence-stage{min-height:280px}.chat-device{max-width:440px}.social-chat,.wa-chat{min-height:300px}}
 @media(prefers-reduced-motion:reduce){.p-person,.p-glow,.chat-device,.social-message,.wa-message{animation:none!important}}
+
+
+/* QUIZ DE ENTRADA — conversa interativa de identificação */
+.entry-quiz-backdrop{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:22px;background:rgba(5,5,7,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);animation:entryFade .35s ease both}
+.entry-quiz{width:min(680px,100%);max-height:min(860px,calc(100svh - 44px));overflow:auto;background:radial-gradient(ellipse at 90% 0%,rgba(255,90,31,.13),transparent 42%),#141417;border:1px solid rgba(255,255,255,.13);box-shadow:0 35px 120px rgba(0,0,0,.6);animation:entryRise .45s cubic-bezier(.2,.8,.2,1) both}
+.entry-quiz-top{height:68px;padding:0 25px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.entry-brand{font-family:var(--font-display),Georgia,serif;font-size:1.12rem;font-weight:900;letter-spacing:-.05em}.entry-brand span{color:var(--accent)}
+.entry-quiz-close{width:38px;height:38px;display:grid;place-items:center;color:#aaa39b;border:1px solid var(--line);border-radius:50%;transition:.2s ease}.entry-quiz-close:hover{color:#fff;border-color:var(--accent);transform:rotate(90deg)}
+.entry-quiz-content{padding:clamp(24px,5vw,44px)}
+.entry-quiz-kicker{display:flex;align-items:center;gap:9px;color:var(--accent-soft);font-size:.65rem;font-weight:800;letter-spacing:.15em}
+.entry-live-dot{width:7px;height:7px;border-radius:50%;background:#70d6a1;box-shadow:0 0 12px rgba(112,214,161,.65);animation:pulse 2s infinite}
+.entry-quiz-heading{margin-top:23px}.entry-quiz-heading h1{font-size:clamp(2rem,5vw,3.15rem);line-height:1.02;margin:0 0 12px}.entry-quiz-heading p{max-width:490px;color:#bdb7af;font-size:.92rem;line-height:1.7}
+.entry-progress{height:3px;margin:28px 0 25px;background:rgba(255,255,255,.1);overflow:hidden}.entry-progress span{display:block;height:100%;background:var(--accent);transition:width .35s ease}
+.entry-chat-window{display:flex;align-items:flex-start;gap:13px;animation:messageIn .35s ease both}
+.entry-chat-avatar{width:38px;height:38px;flex:0 0 auto;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,#ff8658,#b83d17);border-radius:12px;box-shadow:0 8px 24px rgba(255,90,31,.2)}
+.entry-chat-message{max-width:530px;padding:16px 18px;background:#222226;border:1px solid rgba(255,255,255,.07);border-radius:3px 15px 15px 15px}
+.entry-chat-name{display:flex;align-items:center;gap:9px;margin-bottom:8px;color:#f1ece5;font-size:.68rem;font-weight:800;letter-spacing:.08em}.entry-chat-name small{color:#8e8880;font-size:.62rem;font-weight:500;letter-spacing:0}
+.entry-chat-message p{color:#f4f0ea;font-size:1rem;font-weight:650;line-height:1.55}.entry-chat-context{display:block;margin-top:10px;color:#aaa39b;font-size:.77rem;line-height:1.6}
+.entry-answer-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 0 51px}
+.entry-answer{min-height:52px;display:flex;align-items:center;justify-content:center;gap:9px;padding:12px 15px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.035);color:#e4ded6;font-size:.82rem;font-weight:700;transition:.2s ease}
+.entry-answer:hover{border-color:rgba(255,255,255,.42);background:rgba(255,255,255,.07);transform:translateY(-2px)}
+.entry-answer-primary{background:var(--accent);border-color:var(--accent);color:#fff}.entry-answer-primary:hover{background:#ff6b37;border-color:#ff6b37}
+.entry-quiz-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:25px 0 0 51px;padding-top:17px;border-top:1px solid var(--line)}
+.entry-quiz-footer span{color:#827c75;font-size:.62rem;font-weight:800;letter-spacing:.13em}.entry-quiz-footer button,.entry-result-secondary{color:#aaa39b;font-size:.72rem;text-decoration:underline;text-underline-offset:4px}.entry-quiz-footer button:hover,.entry-result-secondary:hover{color:#fff}
+.entry-result{text-align:center;max-width:500px;margin:10px auto 0;animation:messageIn .4s ease both}
+.entry-result-icon{width:58px;height:58px;margin:0 auto 18px;display:grid;place-items:center;border-radius:50%;color:#fff;background:rgba(255,90,31,.16);border:1px solid rgba(255,90,31,.4)}
+.entry-result-eyebrow{color:var(--accent-soft);font-size:.65rem;font-weight:800;letter-spacing:.16em}
+.entry-result h2{margin-top:12px;font-size:clamp(2rem,5vw,2.8rem)}
+.entry-result-copy{margin:15px auto 0;color:#c4beb6;font-size:.9rem;line-height:1.75}
+.entry-result-summary{display:flex;align-items:center;justify-content:center;gap:13px;margin:25px auto;padding:17px;border:1px solid var(--line);background:rgba(255,255,255,.025);color:#aaa39b;font-size:.75rem;text-align:left}
+.entry-result-count{color:#fff;font-family:var(--font-display),Georgia,serif;font-size:2.2rem;font-weight:800;line-height:1}.entry-result-count small{color:#89837c;font-size:.95rem}
+.entry-result-cta{min-height:54px;display:flex;align-items:center;justify-content:center;gap:10px;padding:14px 20px;background:var(--accent);color:#fff;font-size:.84rem;font-weight:800;transition:.2s ease}.entry-result-cta:hover{background:#ff6b37;transform:translateY(-2px)}
+.entry-result-secondary{margin-top:17px}
+.entry-ethical-note{margin-top:22px;color:#817b74;font-size:.68rem;line-height:1.6}
+@keyframes entryFade{from{opacity:0}to{opacity:1}}@keyframes entryRise{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:600px){.entry-quiz-backdrop{padding:10px;align-items:center}.entry-quiz{max-height:calc(100svh - 20px)}.entry-quiz-top{height:58px;padding-inline:18px}.entry-quiz-content{padding:24px 18px}.entry-quiz-heading{margin-top:19px}.entry-chat-message{padding:14px}.entry-chat-message p{font-size:.92rem}.entry-answer-row{grid-template-columns:1fr;margin-left:0}.entry-answer{min-height:49px}.entry-quiz-footer{margin-left:0}.entry-result-summary{justify-content:flex-start}}
+@media(prefers-reduced-motion:reduce){.entry-quiz-backdrop,.entry-quiz,.entry-chat-window,.entry-result,.entry-live-dot{animation:none!important}.entry-progress span,.entry-answer,.entry-result-cta{transition:none!important}}
