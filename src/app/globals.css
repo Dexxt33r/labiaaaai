@@ -934,6 +934,61 @@ h2 {
   line-height: 1.85;
   max-width: 480px;
 }
+.value-hook {
+  margin-top: 26px;
+  padding: 22px 24px;
+  max-width: 490px;
+  border: 1px solid rgba(255, 90, 31, 0.35);
+  background: linear-gradient(120deg, rgba(255, 90, 31, 0.13), rgba(255, 255, 255, 0.025));
+}
+.value-hook-kicker {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--accent-soft);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+.value-hook strong {
+  display: block;
+  color: var(--ink);
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  line-height: 1;
+}
+.value-hook p {
+  margin: 10px 0 0;
+  color: #d0cbc4;
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+.price-value-list {
+  display: grid;
+  gap: 10px;
+  margin: 22px 0 16px;
+  padding: 18px 0;
+  border-block: 1px solid var(--line);
+}
+.price-value-list span {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  color: #e2ddd6;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+.price-value-list svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  color: var(--accent-soft);
+}
+.price-compare {
+  margin: 0 0 20px;
+  color: #c7c1b9;
+  font-size: 0.78rem;
+  line-height: 1.65;
+  text-align: center;
+}
 .offer-checks {
   display: grid;
   gap: 14px;
