@@ -59,9 +59,20 @@ export default function LeadForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
       });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error || "Não foi possível iniciar o pagamento.");
-      setCheckout(result as Checkout);
+      const responseText = await response.text();
+      let result: Record<string, unknown>;
+      try {
+        result = JSON.parse(responseText) as Record<string, unknown>;
+      } catch {
+        throw new Error("O servidor do checkout retornou uma resposta inválida. Tente novamente em alguns minutos.");
+      }
+      if (!response.ok) {
+        throw new Error(typeof result.error === "string" ? result.error : "Não foi possível iniciar o pagamento.");
+      }
+      if (!result.paymentId || !result.pix || !result.downloadToken) {
+        throw new Error("O checkout não retornou os dados do PIX. Tente novamente.");
+      }
+      setCheckout(result as unknown as Checkout);
       setState("awaiting");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Erro inesperado. Tente novamente.");
