@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 type ChatMessage = { role: "user" | "assistant"; content: string };
 type ChatMode = "sales" | "coach";
 
-const MODEL = "alibaba/qwen3.8-flash";
+const MODEL = "gemini-3.1-flash-lite";
 const WINDOW_MS = 60_000;
 const MAX_REQUESTS_PER_WINDOW = 8;
 const requestBuckets = new Map<string, { count: number; resetAt: number }>();
@@ -102,56 +102,70 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "A última mensagem precisa ser sua." }, { status: 400 });
     }
 
-    // Vercel Functions receive a short-lived project OIDC token in this request header.
-    // A Gateway API key can be used for local development if one is configured.
-    const credential = process.env.AI_GATEWAY_API_KEY
-      || request.headers.get("x-vercel-oidc-token")
-      || process.env.VERCEL_OIDC_TOKEN;
-    if (!credential) {
-      return NextResponse.json({ error: "O assistente ainda está sendo configurado. Tente novamente em instantes." }, { status: 503 });
-    }
-
-    const gatewayResponse = await fetch("https://ai-gateway.vercel.sh/v1/chat/completions", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${credential}`,
-        "Content-Type": "application/json",
-        Accept: "application/json",
-      },
-      body: JSON.stringify({
-        model: MODEL,
-        messages: [
-          { role: "system", content: mode === "coach" ? COACH_PROMPT : SALES_PROMPT },
-          ...safeMessages.slice(-10),
-        ],
-        max_tokens: 550,
-        temperature: 0.65,
-      }),
-      cache: "no-store",
-      signal: AbortSignal.timeout(25_000),
-    });
-
-    if (!gatewayResponse.ok) {
-      const errorText = await gatewayResponse.text();
-      console.error("AI chat gateway error:", {
-        status: gatewayResponse.status,
-        bodyPreview: errorText.slice(0, 300).replace(/[\r\n\t]+/g, " "),
-      });
+    const apiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY;
+    if (!apiKey) {
       return NextResponse.json({
-        error: gatewayResponse.status === 429
-          ? "O assistente está recebendo muitas solicitações agora. Tente novamente em alguns segundos."
-          : "Não consegui responder agora. Tente novamente em instantes.",
-      }, { status: gatewayResponse.status === 429 ? 429 : 502 });
+        error: "A IA está quase pronta. Falta configurar a chave gratuita do Google AI Studio no servidor.",
+        setupRequired: true,
+      }, { status: 503 });
     }
 
-    const result = await gatewayResponse.json();
-    const reply = result?.choices?.[0]?.message?.content;
-    if (typeof reply !== "string" || !reply.trim()) {
-      console.error("AI chat gateway returned no text:", { model: MODEL });
+    const geminiResponse = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": apiKey,
+        },
+        body: JSON.stringify({
+          system_instruction: {
+            parts: [{ text: mode === "coach" ? COACH_PROMPT : SALES_PROMPT }],
+          },
+          contents: safeMessages.slice(-10).map((message) => ({
+            role: message.role === "assistant" ? "model" : "user",
+            parts: [{ text: message.content }],
+          })),
+          generationConfig: {
+            maxOutputTokens: 600,
+            temperature: 0.7,
+          },
+        }),
+        cache: "no-store",
+        signal: AbortSignal.timeout(25_000),
+      },
+    );
+
+    if (!geminiResponse.ok) {
+      const errorText = await geminiResponse.text();
+      console.error("Gemini chat API error:", {
+        status: geminiResponse.status,
+        bodyPreview: errorText.slice(0, 350).replace(/[\\r\\n\\t]+/g, " "),
+      });
+      const status = geminiResponse.status === 429 ? 429
+        : geminiResponse.status === 503 ? 503 : 502;
+      return NextResponse.json({
+        error: status === 429
+          ? "O assistente atingiu o limite gratuito por enquanto. Aguarde um pouco e tente novamente."
+          : "O serviço de IA está temporariamente indisponível. Tente novamente em instantes.",
+      }, { status });
+    }
+
+    const result = await geminiResponse.json();
+    const reply = result?.candidates?.[0]?.content?.parts
+      ?.map((part: { text?: string }) => part.text || "")
+      .join("")
+      .trim();
+
+    if (typeof reply !== "string" || !reply) {
+      console.error("Gemini returned no text:", {
+        model: MODEL,
+        finishReason: result?.candidates?.[0]?.finishReason,
+      });
       return NextResponse.json({ error: "A IA não retornou uma resposta. Tente novamente." }, { status: 502 });
     }
 
-    return NextResponse.json({ reply: reply.trim() }, {
+    return NextResponse.json({ reply }, {
       headers: { "Cache-Control": "no-store, max-age=0" },
     });
   } catch (error) {
