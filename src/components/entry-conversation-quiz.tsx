@@ -46,7 +46,7 @@ export default function EntryConversationQuiz() {
   const [ready, setReady] = useState(false);
   const startedRef = useRef(false);
   const finished = step >= questions.length;
-  const yesCount = answers.filter(Boolean).length;
+  const yesCount = answers.filter(Boolean).length;\n  const historyStart = Math.max(0, answers.length - 2);
 
   useEffect(() => {
     try {
@@ -130,7 +130,7 @@ export default function EntryConversationQuiz() {
                 <div className="entry-chat-history" aria-label="Respostas anteriores">
                   {answers.slice(-2).map((answer, index) => (
                     <div className="entry-history-line" key={answers.length - 2 + index}>
-                      <span>{questions[answers.length - 2 + index]?.prompt}</span>
+                      <span>{questions[historyStart + index]?.prompt}</span>
                       <b>{answer ? "Já passei por isso" : "Não muito"}</b>
                     </div>
                   ))}
