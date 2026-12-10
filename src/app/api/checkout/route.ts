@@ -71,13 +71,29 @@ export async function POST(request: NextRequest) {
     }
 
     if (!paymentResponse.ok || !payment.paymentId || !payment.pix?.brCode) {
+      // PurinCash/edge gateways may return RFC 7807 or Cloudflare JSON on 5xx.
+      // Log only provider diagnostics; never log credentials, customer data, or PIX payload.
+      const safeText = (value: unknown, max = 500) =>
+        typeof value === "string" ? value.slice(0, max) : undefined;
       const safeSummary = {
         status: paymentResponse.status,
         contentType,
         responseKeys: Object.keys(payment),
-        error: typeof payment.error === "string" ? payment.error.slice(0, 300) : undefined,
-        message: typeof payment.message === "string" ? payment.message.slice(0, 300) : undefined,
-        code: typeof payment.code === "string" ? payment.code.slice(0, 100) : undefined,
+        error: safeText(payment.error),
+        message: safeText(payment.message),
+        code: safeText(payment.code, 100),
+        title: safeText(payment.title, 200),
+        detail: safeText(payment.detail),
+        errorCode: safeText(payment.error_code, 120),
+        errorName: safeText(payment.error_name, 160),
+        errorCategory: safeText(payment.error_category, 160),
+        cloudflareError: safeText(payment.cloudflare_error, 160),
+        rayId: safeText(payment.ray_id, 100),
+        zone: safeText(payment.zone, 120),
+        retryable: typeof payment.retryable === "boolean" ? payment.retryable : undefined,
+        retryAfter: typeof payment.retry_after === "number" || typeof payment.retry_after === "string" ? payment.retry_after : undefined,
+        ownerActionRequired: typeof payment.owner_action_required === "boolean" ? payment.owner_action_required : undefined,
+        whatYouShouldDo: safeText(payment.what_you_should_do),
         success: typeof payment.success === "boolean" ? payment.success : undefined,
         paymentIdPresent: Boolean(payment.paymentId),
         pixPresent: Boolean(payment.pix),
