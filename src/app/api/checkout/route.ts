@@ -64,6 +64,7 @@ export async function POST(request: NextRequest) {
       headers: {
         Authorization: `Bearer ${apiKey}`,
         "Content-Type": "application/json",
+        Accept: "application/json",
       },
       body: JSON.stringify({
         valueCents: PRODUCT_PRICE_CENTS,
@@ -76,11 +77,33 @@ export async function POST(request: NextRequest) {
       signal: AbortSignal.timeout(15000),
     });
 
-    const payment = await paymentResponse.json();
-    if (!paymentResponse.ok || !payment.paymentId || !payment.pix?.brCode) {
+    const responseText = await paymentResponse.text();
+    const contentType = paymentResponse.headers.get("content-type") ?? "";
+    let payment: Record<string, any> | null = null;
+    try {
+      payment = JSON.parse(responseText) as Record<string, any>;
+    } catch {
+      console.error("PurinCash returned a non-JSON response:", {
+        status: paymentResponse.status,
+        contentType,
+        bodyPreview: responseText.slice(0, 240).replace(/[\r\n\t]+/g, " "),
+      });
       await supabaseAdmin.from("orders").update({ status: "failed" }).eq("id", orderId);
-      console.error("PurinCash checkout error:", payment);
-      return NextResponse.json({ error: payment.error || "A PurinCash não conseguiu gerar o PIX. Tente novamente." }, { status: 502 });
+      return NextResponse.json({
+        error: "O serviço de pagamento retornou uma resposta inesperada. Nenhuma cobrança PIX foi confirmada. Tente novamente em alguns minutos.",
+      }, { status: 502 });
+    }
+
+    if (!paymentResponse.ok || !payment?.paymentId || !payment.pix?.brCode) {
+      await supabaseAdmin.from("orders").update({ status: "failed" }).eq("id", orderId);
+      console.error("PurinCash checkout rejected:", {
+        status: paymentResponse.status,
+        contentType,
+        error: payment?.error ?? "Resposta sem paymentId ou pix.brCode",
+      });
+      return NextResponse.json({
+        error: payment?.error || "A PurinCash não conseguiu gerar o PIX. Tente novamente.",
+      }, { status: 502 });
     }
 
     const { error: updateError } = await supabaseAdmin
@@ -109,9 +132,11 @@ export async function POST(request: NextRequest) {
     if (orderId) {
       await supabaseAdmin.from("orders").update({ status: "failed" }).eq("id", orderId);
     }
-    console.error("Checkout error:", error);
+    console.error("Checkout request failed:", error instanceof Error ? error.message : "Unknown error");
     return NextResponse.json({
-      error: error instanceof Error ? error.message : "Erro inesperado ao iniciar o checkout.",
-    }, { status: 500 });
+      error: error instanceof Error && error.name === "TimeoutError"
+        ? "O serviço de pagamento demorou para responder. Tente novamente."
+        : "Não foi possível iniciar o pagamento agora. Tente novamente em alguns minutos.",
+    }, { status: 502 });
   }
 }
