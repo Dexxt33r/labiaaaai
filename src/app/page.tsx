@@ -260,6 +260,35 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="section section-dark" id="perspectiva">
+        <div className="wrap">
+          <div className="section-head section-head-row">
+            <div>
+              <p className="section-label">Uma perspectiva que faz falta</p>
+              <h2>
+                Aprenda a conversar com uma garota.
+                <br />
+                <span className="accent">Entenda também o lado dela.</span>
+              </h2>
+            </div>
+            <p className="section-lead">
+              Chega de fórmulas prontas e conselhos que só consideram quem está
+              mandando a mensagem. O Código da Lábia propõe olhar para a conversa
+              pelos dois lados: intenção, contexto, reciprocidade e respeito.
+            </p>
+          </div>
+          <div className="module-list">
+            <article className="module"><span className="module-n">01</span><div><h3>O que chama atenção de verdade?</h3><p>Entenda por que uma abordagem contextual pode soar mais interessante do que uma mensagem automática.</p></div></article>
+            <article className="module"><span className="module-n">02</span><div><h3>Como perceber abertura</h3><p>Observe reciprocidade, ritmo e sinais de interesse sem presumir o que a outra pessoa pensa.</p></div></article>
+            <article className="module"><span className="module-n">03</span><div><h3>Menos personagem. Mais conexão.</h3><p>Desenvolva assunto e personalidade sem recorrer a truques, pressão ou frases decoradas.</p></div></article>
+          </div>
+          <p className="section-lead">
+            Uma identidade de marca inspirada na perspectiva feminina — sem afirmar
+            que todas as mulheres pensam igual ou inventar depoimentos e pesquisas.
+          </p>
+        </div>
+      </section>
+
       <section className="section section-dark" id="conteudo">
         <div className="wrap">
           <div className="section-head section-head-row">
