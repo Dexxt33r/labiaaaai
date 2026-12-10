@@ -13,6 +13,7 @@ import {
 import LeadForm from "@/components/lead-form";
 import HeroVisual from "@/components/hero-visual";
 import ConversationLab from "@/components/conversation-lab";
+import ChatShowcase from "@/components/chat-showcase";
 
 const painPoints = [
   "Você pensa no que falar, mas a hora passa e a conversa morre.",
@@ -320,6 +321,17 @@ export default function Home() {
           </div>
           <p className="ai-note">O pacote inclui um prompt de treinador para usar em um assistente de IA compatível. As sugestões são apoio para praticar — não garantem respostas, atração ou resultados de outra pessoa.</p>
           <ConversationLab />
+        </div>
+      </section>
+
+      <section className="section section-dark" id="conversas-exemplo">
+        <div className="wrap">
+          <div className="section-head reveal">
+            <p className="eyebrow"><span className="eyebrow-line" aria-hidden="true" /> EXEMPLOS VISUAIS</p>
+            <h2 className="section-title">Do primeiro contato<br /><span className="serif">ao convite sem pressão.</span></h2>
+            <p className="section-lead">Veja conversas demonstrativas com contexto, reciprocidade e respeito ao ritmo da outra pessoa.</p>
+          </div>
+          <ChatShowcase />
         </div>
       </section>
 
