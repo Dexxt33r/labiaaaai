@@ -2068,3 +2068,12 @@ h2 {
 @keyframes aiTyping{from{opacity:.35;transform:translateY(0)}to{opacity:1;transform:translateY(-3px)}}
 @media(max-width:600px){.ai-chat-launcher{right:16px;bottom:84px;width:56px;height:56px}.ai-chat-panel{right:10px;bottom:149px;width:calc(100vw - 20px);height:min(620px,calc(100svh - 175px));min-height:390px;border-radius:16px}.ai-chat-header{min-height:68px}.ai-chat-bubble{font-size:.76rem}.ai-chat-mode button{font-size:.64rem}}
 @media(prefers-reduced-motion:reduce){.ai-chat-panel,.ai-chat-message{animation:none!important}.ai-chat-typing i{animation:none!important}}
+
+
+.ai-chat-clear{width:32px;height:32px;display:grid;place-items:center;border-radius:9px;color:#aaa3b0;transition:background .18s ease,color .18s ease}
+.ai-chat-clear:hover:not(:disabled){background:rgba(255,255,255,.08);color:#fff}
+.ai-chat-clear:disabled{opacity:.3;cursor:not-allowed}
+.ai-chat-mode button:disabled{opacity:.55;cursor:not-allowed}
+.ai-chat-error button{display:flex;align-items:center;gap:6px}
+.ai-chat-input-wrap input:disabled{cursor:wait}
+@media(max-width:600px){.ai-chat-clear{width:30px;height:30px}}
