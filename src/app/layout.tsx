@@ -15,13 +15,13 @@ const body = Onest({
 });
 
 export const metadata: Metadata = {
-  title: "Código da Lábia — Comunicação com presença e naturalidade",
+  title: "Código da Lábia | Aprenda a conversar com mais confiança",
   description:
-    "Aprenda a puxar assunto, manter conversas interessantes e criar conexões reais — no presencial e no digital. Sem frases prontas, sem personagem.",
+    "Um método prático para iniciar conversas, responder Stories e desenvolver presença no Instagram, WhatsApp e pessoalmente. Acesso digital por R$ 29,90, pagamento único.",
   openGraph: {
-    title: "Código da Lábia — Labia.IA",
+    title: "Código da Lábia | Labia.IA",
     description:
-      "Um guia prático para conversar com mais confiança, presença e naturalidade.",
+      "Aprenda a iniciar conversas e se comunicar com mais naturalidade. Pacote digital por R$ 29,90, sem mensalidade.",
     locale: "pt_BR",
     type: "website",
   },
