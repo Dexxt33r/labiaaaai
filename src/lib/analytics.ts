@@ -41,10 +41,11 @@ function stableId(storage: Storage, key: string) {
 
 export function trackFunnelEvent(name: FunnelEventName, data: EventData = {}) {
   if (typeof window === "undefined") return;
+  const sessionId = stableId(window.sessionStorage, "labia_session_v1");
   const payload = {
     event_name: name,
-    visitor_id: stableId(window.localStorage, "labia_visitor_v1"),
-    session_id: stableId(window.sessionStorage, "labia_session_v1"),
+    visitor_id: sessionId,
+    session_id: sessionId,
     page_path: window.location.pathname,
     referrer_host: (() => {
       try { return document.referrer ? new URL(document.referrer).hostname : null; }
