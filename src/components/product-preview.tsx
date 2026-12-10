@@ -4,7 +4,7 @@ const assets = [
   { number: "01", title: "Código da Lábia", subtitle: "Guia principal", icon: BookOpen, className: "cover-main" },
   { number: "02", title: "Prática de 30 dias", subtitle: "Caderno de exercícios", icon: CalendarDays, className: "cover-practice" },
   { number: "03", title: "Situações reais", subtitle: "Exemplos comentados", icon: MessagesSquare, className: "cover-situations" },
-  { number: "04", title: "Material complementar", subtitle: "Apoio para consulta", icon: Sparkles, className: "cover-extra" },
+  { number: "04", title: "Bônus: simulador com IA", subtitle: "Treino de conversas", icon: Sparkles, className: "cover-extra" },
 ];
 
 export default function ProductPreview() {
