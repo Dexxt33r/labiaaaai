@@ -434,9 +434,15 @@ export default function Home() {
               na hora de <span className="accent">conversar.</span>
             </h2>
             <p>
-              Comece a desenvolver uma comunicação mais segura, leve e
-              interessante — do jeito que faz sentido para você.
+              Por R$ 29,90, você leva um material direto ao ponto para consultar
+              sempre que bater aquela dúvida: como começar, o que responder e
+              como manter uma conversa interessante sem forçar a barra.
             </p>
+            <div className="value-hook">
+              <span className="value-hook-kicker">FAZ A CONTA</span>
+              <strong>R$ 29,90.</strong>
+              <p>É o preço de um lanche simples. A diferença é que o lanche acaba — este guia continua com você para consultar e praticar quando precisar.</p>
+            </div>
             <div className="offer-checks">
               <span>
                 <Check size={16} aria-hidden="true" /> Acesso digital após confirmação do PIX
@@ -459,13 +465,20 @@ export default function Home() {
               <span>ACESSO COMPLETO</span>
               <span className="price-tag">OFERTA DE LANÇAMENTO</span>
             </div>
-            <div className="price-old">Preço especial de lançamento</div>
+            <div className="price-old">Tudo isso por um valor que cabe no bolso</div>
             <div className="price" aria-label="29 reais e 90 centavos">
               <small>R$</small> 29<sup>,90</sup>
             </div>
-            <p className="price-caption">Pagamento único • acesso digital</p>
+            <p className="price-caption">Uma única vez. Sem mensalidade. Acesso digital após a confirmação.</p>
+            <div className="price-value-list">
+              <span><Check size={15} /> 4 materiais digitais</span>
+              <span><Check size={15} /> Prompt de IA para ajudar nas conversas</span>
+              <span><Check size={15} /> Exemplos para situações do dia a dia</span>
+              <span><Check size={15} /> 7 dias para avaliar a compra</span>
+            </div>
+            <p className="price-compare">Menos que muitos pedidos de lanche. Um conteúdo para voltar sempre que precisar.</p>
             <a className="btn btn-primary full" href="#captura">
-              Quero meu acesso <ArrowUpRight size={17} aria-hidden="true" />
+              Quero destravar minhas conversas <ArrowUpRight size={17} aria-hidden="true" />
             </a>
             <p className="price-safe">PIX processado pela PurinCash</p>
             <div className="guarantee">
