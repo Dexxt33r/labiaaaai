@@ -17,6 +17,7 @@ import ChatShowcase from "@/components/chat-showcase";
 import EntryConversationQuiz from "@/components/entry-conversation-quiz";
 import ProductPreview from "@/components/product-preview";
 import FunnelTracker from "@/components/funnel-tracker";
+import AiChatWidget from "@/components/ai-chat-widget";
 
 const painPoints = [
   "Você pensa no que falar, mas a hora passa e a conversa morre.",
@@ -86,7 +87,7 @@ const faqs = [
   ],
   [
     "A IA funciona dentro do site?",
-    "O simulador desta página é uma demonstração interativa. O pacote inclui um prompt de treinador para usar em um assistente de IA compatível, com simulações e feedback. Não é um chat de IA integrado ao site.",
+    "Sim. O site conta com um assistente interativo com dois modos: atendimento sobre o Código da Lábia e treinador de conversação para praticar mensagens, Stories e situações do dia a dia. As respostas são geradas por IA e podem estar sujeitas a limites de uso.",
   ],
   [
     "Como recebo o material?",
@@ -118,6 +119,7 @@ export default function Home() {
   return (
     <main>
       <FunnelTracker />
+      <AiChatWidget />
       <EntryConversationQuiz />
       <nav className="nav wrap" aria-label="Principal">
         <Link href="#" className="brand">
