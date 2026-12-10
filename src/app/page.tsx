@@ -129,7 +129,7 @@ export default function Home() {
           <a href="#assistente">IA na prática</a>
           <a href="#oferta">Acesso</a>
         </div>
-        <a className="nav-cta" href="#captura">
+        <a className="nav-cta" href="#captura" data-track="offer">
           Quero evoluir <ArrowUpRight size={16} aria-hidden="true" />
         </a>
       </nav>
@@ -332,7 +332,7 @@ export default function Home() {
 
           <div className="mid-cta">
             <p>Quer parar de improvisar no escuro?</p>
-            <a className="btn btn-primary" href="#oferta">
+            <a className="btn btn-primary" href="#oferta" data-track="offer">
               Quero o Código da Lábia{" "}
               <ArrowUpRight size={17} aria-hidden="true" />
             </a>
@@ -446,7 +446,7 @@ export default function Home() {
               <span><Check size={15} /> 7 dias para avaliar a compra</span>
             </div>
             <p className="price-compare">Menos que muitos pedidos de lanche. Um conteúdo para voltar sempre que precisar.</p>
-            <a className="btn btn-primary full" href="#captura">
+            <a className="btn btn-primary full" href="#captura" data-track="offer">
               Quero destravar minhas conversas <ArrowUpRight size={17} aria-hidden="true" />
             </a>
             <p className="price-safe">PIX processado pela PurinCash</p>
@@ -502,7 +502,8 @@ export default function Home() {
       </section>
 
       <footer className="footer">
-        <div className="mobile-buy-bar" aria-label="Comprar Código da Lábia"><div><strong>R$ 29,90</strong><span>pagamento único</span></div><a href="#captura" data-track="offer">Quero meu acesso <ArrowUpRight size={16} /></a></div>\n        <div className="wrap footer-inner">
+        <div className="mobile-buy-bar" aria-label="Comprar Código da Lábia"><div><strong>R$ 29,90</strong><span>pagamento único</span></div><a href="#captura" data-track="offer">Quero meu acesso <ArrowUpRight size={16} /></a></div>
+        <div className="wrap footer-inner">
           <Link href="#" className="brand">
             LABIA<span>.</span>IA
           </Link>
