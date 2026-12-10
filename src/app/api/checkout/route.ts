@@ -18,42 +18,25 @@ export async function POST(request: NextRequest) {
     const email = String(body.email ?? "").trim().toLowerCase();
     const whatsapp = String(body.whatsapp ?? "").trim();
 
-    if (nome.length < 2 || nome.length > 100) {
-      return NextResponse.json({ error: "Informe um nome válido." }, { status: 400 });
-    }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) {
-      return NextResponse.json({ error: "Informe um e-mail válido." }, { status: 400 });
-    }
-    if (whatsapp.length > 30) {
-      return NextResponse.json({ error: "WhatsApp muito longo." }, { status: 400 });
-    }
+    if (nome.length < 2 || nome.length > 100) return NextResponse.json({ error: "Informe um nome válido." }, { status: 400 });
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) return NextResponse.json({ error: "Informe um e-mail válido." }, { status: 400 });
+    if (whatsapp.length > 30) return NextResponse.json({ error: "WhatsApp muito longo." }, { status: 400 });
 
     const apiKey = process.env.PURINCASH_API_KEY;
     const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "");
     if (apiKey?.startsWith("ps_live_") && (!process.env.RESEND_API_KEY || !process.env.EMAIL_FROM)) {
       return NextResponse.json({ error: "Antes de vender em produção, configure RESEND_API_KEY e EMAIL_FROM para a entrega automática por e-mail." }, { status: 503 });
     }
-    if (!apiKey) {
-      return NextResponse.json({ error: "Checkout ainda não configurado: falta PURINCASH_API_KEY." }, { status: 503 });
-    }
-    if (!siteUrl || !siteUrl.startsWith("https://")) {
-      return NextResponse.json({ error: "Configure NEXT_PUBLIC_SITE_URL com o endereço HTTPS público do site." }, { status: 503 });
-    }
+    if (!apiKey) return NextResponse.json({ error: "Checkout ainda não configurado: falta PURINCASH_API_KEY." }, { status: 503 });
+    if (!siteUrl || !siteUrl.startsWith("https://")) return NextResponse.json({ error: "Configure NEXT_PUBLIC_SITE_URL com o endereço HTTPS público do site." }, { status: 503 });
 
     orderId = randomUUID();
     const token = createDeliveryToken(orderId);
     const tokenHash = hashDeliveryToken(token);
-
     const { error: insertError } = await supabaseAdmin.from("orders").insert({
-      id: orderId,
-      nome,
-      email,
-      whatsapp: whatsapp || null,
-      amount_cents: PRODUCT_PRICE_CENTS,
-      status: "pending",
-      download_token_hash: tokenHash,
+      id: orderId, nome, email, whatsapp: whatsapp || null,
+      amount_cents: PRODUCT_PRICE_CENTS, status: "pending", download_token_hash: tokenHash,
     });
-
     if (insertError) {
       console.error("Supabase order insert:", insertError.message);
       return NextResponse.json({ error: "Não foi possível iniciar o pedido. Tente novamente." }, { status: 500 });
@@ -61,11 +44,7 @@ export async function POST(request: NextRequest) {
 
     const paymentResponse = await fetch("https://api.purin.cash/v1/charges", {
       method: "POST",
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
-        Accept: "application/json",
-      },
+      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify({
         valueCents: PRODUCT_PRICE_CENTS,
         description: "Código da Lábia — pacote digital",
@@ -79,59 +58,53 @@ export async function POST(request: NextRequest) {
 
     const responseText = await paymentResponse.text();
     const contentType = paymentResponse.headers.get("content-type") ?? "";
-    let payment: Record<string, any> | null = null;
+    let payment: Record<string, any>;
     try {
       payment = JSON.parse(responseText) as Record<string, any>;
     } catch {
-      console.error("PurinCash returned a non-JSON response:", {
-        status: paymentResponse.status,
-        contentType,
+      console.error("PurinCash non-JSON response:", {
+        status: paymentResponse.status, contentType,
         bodyPreview: responseText.slice(0, 240).replace(/[\r\n\t]+/g, " "),
       });
       await supabaseAdmin.from("orders").update({ status: "failed" }).eq("id", orderId);
-      return NextResponse.json({
-        error: "O serviço de pagamento retornou uma resposta inesperada. Nenhuma cobrança PIX foi confirmada. Tente novamente em alguns minutos.",
-      }, { status: 502 });
+      return NextResponse.json({ error: "O serviço de pagamento está temporariamente indisponível. Nenhuma cobrança foi confirmada. Tente novamente em alguns minutos." }, { status: 502 });
     }
 
-    if (!paymentResponse.ok || !payment?.paymentId || !payment.pix?.brCode) {
-      await supabaseAdmin.from("orders").update({ status: "failed" }).eq("id", orderId);
-      console.error("PurinCash checkout rejected:", {
+    if (!paymentResponse.ok || !payment.paymentId || !payment.pix?.brCode) {
+      const safeSummary = {
         status: paymentResponse.status,
         contentType,
-        error: payment?.error ?? "Resposta sem paymentId ou pix.brCode",
-      });
+        responseKeys: Object.keys(payment),
+        error: typeof payment.error === "string" ? payment.error.slice(0, 300) : undefined,
+        message: typeof payment.message === "string" ? payment.message.slice(0, 300) : undefined,
+        code: typeof payment.code === "string" ? payment.code.slice(0, 100) : undefined,
+        success: typeof payment.success === "boolean" ? payment.success : undefined,
+        paymentIdPresent: Boolean(payment.paymentId),
+        pixPresent: Boolean(payment.pix),
+        nestedDataKeys: payment.data && typeof payment.data === "object" ? Object.keys(payment.data) : undefined,
+      };
+      console.error("PurinCash rejected checkout (safe diagnostic):", safeSummary);
+      await supabaseAdmin.from("orders").update({ status: "failed" }).eq("id", orderId);
       return NextResponse.json({
-        error: payment?.error || "A PurinCash não conseguiu gerar o PIX. Tente novamente.",
+        error: payment.error || payment.message || "A PurinCash recusou a criação do PIX. Verifique a chave e as permissões da API no painel ou tente novamente.",
       }, { status: 502 });
     }
 
-    const { error: updateError } = await supabaseAdmin
-      .from("orders")
-      .update({ purincash_payment_id: payment.paymentId })
-      .eq("id", orderId);
-
+    const { error: updateError } = await supabaseAdmin.from("orders")
+      .update({ purincash_payment_id: payment.paymentId }).eq("id", orderId);
     if (updateError) {
       console.error("Could not save PurinCash payment id:", updateError.message);
       return NextResponse.json({ error: "Cobrança criada, mas não foi possível registrar o pedido. Entre em contato com o suporte." }, { status: 500 });
     }
 
     return NextResponse.json({
-      ok: true,
-      paymentId: payment.paymentId,
-      status: payment.status,
+      ok: true, paymentId: payment.paymentId, status: payment.status,
       amountCents: payment.amountCents ?? PRODUCT_PRICE_CENTS,
-      pix: {
-        brCode: payment.pix.brCode,
-        qrCodeImage: payment.pix.qrCodeImage ?? null,
-      },
-      expiresAt: payment.expiresAt ?? null,
-      downloadToken: token,
+      pix: { brCode: payment.pix.brCode, qrCodeImage: payment.pix.qrCodeImage ?? null },
+      expiresAt: payment.expiresAt ?? null, downloadToken: token,
     }, { status: 201 });
   } catch (error) {
-    if (orderId) {
-      await supabaseAdmin.from("orders").update({ status: "failed" }).eq("id", orderId);
-    }
+    if (orderId) await supabaseAdmin.from("orders").update({ status: "failed" }).eq("id", orderId);
     console.error("Checkout request failed:", error instanceof Error ? error.message : "Unknown error");
     return NextResponse.json({
       error: error instanceof Error && error.name === "TimeoutError"
