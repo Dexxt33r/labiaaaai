@@ -6,10 +6,31 @@ import { createDeliveryToken, hashDeliveryToken, sendDeliveryEmail } from "@/lib
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-function validSignature(rawBody: string, signature: string, secret: string) {
-  const expected = createHmac("sha256", secret).update(rawBody).digest("hex");
-  if (!/^[a-f0-9]{64}$/i.test(signature) || signature.length !== expected.length) return false;
-  return timingSafeEqual(Buffer.from(signature, "hex"), Buffer.from(expected, "hex"));
+function validSignature(rawBody: Buffer, signature: string, secret: string) {
+  const expected = createHmac("sha256", secret).update(rawBody).digest();
+  if (!/^[a-f0-9]{64}$/i.test(signature)) return false;
+  const received = Buffer.from(signature, "hex");
+  return received.length === expected.length && timingSafeEqual(received, expected);
+}
+
+async function readLimitedBody(request: NextRequest, maxBytes: number) {
+  const reader = request.body?.getReader();
+  if (!reader) return Buffer.alloc(0);
+  const chunks: Buffer[] = [];
+  let total = 0;
+
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > maxBytes) {
+      await reader.cancel();
+      throw new Error("PAYLOAD_TOO_LARGE");
+    }
+    chunks.push(Buffer.from(value));
+  }
+
+  return Buffer.concat(chunks, total);
 }
 
 export async function POST(request: NextRequest) {
@@ -24,10 +45,16 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Webhook not configured." }, { status: 503 });
   }
 
-  const contentLength = Number(request.headers.get("content-length") ?? 0);
-  if (contentLength > 65536) return NextResponse.json({ error: "Payload too large." }, { status: 413 });
-  const rawBody = await request.text();
-  if (Buffer.byteLength(rawBody, "utf8") > 65536) return NextResponse.json({ error: "Payload too large." }, { status: 413 });
+  let rawBody: Buffer;
+  try {
+    rawBody = await readLimitedBody(request, 65536);
+  } catch (error) {
+    if (error instanceof Error && error.message === "PAYLOAD_TOO_LARGE") {
+      return NextResponse.json({ error: "Payload too large." }, { status: 413 });
+    }
+    return NextResponse.json({ error: "Could not read webhook body." }, { status: 400 });
+  }
+
   if (!validSignature(rawBody, signature, secret)) {
     return NextResponse.json({ error: "Invalid signature." }, { status: 401 });
   }
@@ -40,7 +67,7 @@ export async function POST(request: NextRequest) {
     metadata?: string;
   };
   try {
-    event = JSON.parse(rawBody);
+    event = JSON.parse(rawBody.toString("utf8"));
   } catch {
     return NextResponse.json({ error: "Invalid JSON." }, { status: 400 });
   }
