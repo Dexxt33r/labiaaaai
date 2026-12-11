@@ -3,6 +3,7 @@
 import { FormEvent, useEffect, useId, useRef, useState } from "react";
 import { trackFunnelEvent } from "@/lib/analytics";
 import { ArrowUpRight, CheckCircle2, Copy, Download, LoaderCircle, ShieldCheck } from "lucide-react";
+import GoogleSignInButton from "@/components/google-sign-in-button";
 
 type Checkout = {
   paymentId: string;
