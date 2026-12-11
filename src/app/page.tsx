@@ -133,7 +133,7 @@ export default function Home() {
         </div>
         <div className="nav-account-links"><Link className="nav-account" href="/login">Entrar</Link><a className="nav-cta" href="#captura" data-track="offer">
           Quero evoluir <ArrowUpRight size={16} aria-hidden="true" />
-        </a>
+        </a></div>
       </nav>
 
       <section className="hero wrap">
