@@ -420,7 +420,7 @@ export default function Home() {
                 <Check size={16} aria-hidden="true" /> Acesso digital após confirmação do PIX
               </span>
               <span>
-                <Check size={16} aria-hidden="true" /> 4 materiais digitais + prompt de IA
+                <Check size={16} aria-hidden="true" /> 49 páginas em PDF + prompt de IA
               </span>
               <span>
                 <Check size={16} aria-hidden="true" /> Leitura prática, sem
