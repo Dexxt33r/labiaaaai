@@ -1,12 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 
 export default function GoogleSignInButton({ next = "/conta" }: { next?: string }) {
   const [loading, setLoading] = useState(false);
-  const searchParams = useSearchParams();
   const [error, setError] = useState("");
 
   async function signIn() {
@@ -15,8 +13,7 @@ export default function GoogleSignInButton({ next = "/conta" }: { next?: string 
     try {
       const supabase = createClient();
       const safeNext = next.startsWith("/") && !next.startsWith("//") ? next : "/conta";
-      const queryNext = searchParams.get("next");
-      const destination = queryNext?.startsWith("/") && !queryNext.startsWith("//") ? queryNext : safeNext;
+      const destination = safeNext;
       const { error: authError } = await supabase.auth.signInWithOAuth({
         provider: "google",
         options: {
