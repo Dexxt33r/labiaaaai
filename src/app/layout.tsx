@@ -15,9 +15,15 @@ const body = Onest({
 });
 
 export const metadata: Metadata = {
+  applicationName: "Código da Lábia",
   title: "Código da Lábia | Aprenda a conversar com mais confiança",
   description:
     "Um método prático para iniciar conversas, responder Stories e desenvolver presença no Instagram, WhatsApp e pessoalmente. Acesso digital por R$ 29,90, pagamento único.",
+  icons: {
+    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
+    shortcut: ["/icon.svg"],
+    apple: [{ url: "/icon.svg", type: "image/svg+xml" }],
+  },
   openGraph: {
     title: "Código da Lábia | Labia.IA",
     description:
