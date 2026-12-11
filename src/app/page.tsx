@@ -131,7 +131,7 @@ export default function Home() {
           <a href="#assistente">IA na prática</a>
           <a href="#oferta">Acesso</a>
         </div>
-        <a className="nav-cta" href="#captura" data-track="offer">
+        <div className="nav-account-links"><Link className="nav-account" href="/login">Entrar</Link><a className="nav-cta" href="#captura" data-track="offer">
           Quero evoluir <ArrowUpRight size={16} aria-hidden="true" />
         </a>
       </nav>
