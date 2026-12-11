@@ -1,15 +1,21 @@
-import { BookOpen, CalendarDays, MessagesSquare, Sparkles } from "lucide-react";
+import { BookOpen, CalendarDays, MessagesSquare, Sparkles, ClipboardCheck } from "lucide-react";
 
 const assets = [
-  { number: "01", title: "Código da Lábia", subtitle: "Guia principal", icon: BookOpen, className: "cover-main" },
-  { number: "02", title: "Prática de 30 dias", subtitle: "Caderno de exercícios", icon: CalendarDays, className: "cover-practice" },
-  { number: "03", title: "Situações reais", subtitle: "Exemplos comentados", icon: MessagesSquare, className: "cover-situations" },
-  { number: "04", title: "Bônus: simulador com IA", subtitle: "Treino de conversas", icon: Sparkles, className: "cover-extra" },
+  { number: "01", title: "Manual principal", subtitle: "Método PONTE · 8 páginas", icon: BookOpen, className: "cover-main" },
+  { number: "02", title: "Treino de 30 dias", subtitle: "Caderno de prática · 34 páginas", icon: CalendarDays, className: "cover-practice" },
+  { number: "03", title: "40 situações", subtitle: "Manual de campo", icon: MessagesSquare, className: "cover-situations" },
+  { number: "04", title: "Treinador IA", subtitle: "Simulação e feedback", icon: Sparkles, className: "cover-extra" },
+  { number: "05", title: "Base de pesquisa", subtitle: "Referências e revisão", icon: ClipboardCheck, className: "cover-research" },
 ];
 
 export default function ProductPreview() {
   return (
     <div className="product-preview">
+      <div className="product-preview-heading">
+        <span className="product-preview-kicker">EDIÇÃO PREMIUM</span>
+        <strong>Um sistema de prática, não apenas um e-book.</strong>
+        <span>49 páginas de materiais em PDF + treinador de conversas em formato de prompt.</span>
+      </div>
       <div className="product-preview-grid">
         {assets.map(({ number, title, subtitle, icon: Icon, className }) => (
           <article className={`product-cover ${className}`} key={number}>
@@ -23,9 +29,9 @@ export default function ProductPreview() {
       </div>
       <div className="product-preview-prompt">
         <Sparkles size={18} />
-        <div><b>+ Prompt Treinador de Conversas com IA</b><span>Para praticar diálogos e receber orientações em um assistente compatível.</span></div>
+        <div><b>Treinador de Conversas com IA</b><span>Simule cenários, receba feedback por critérios observáveis e repita a prática.</span></div>
       </div>
-      <p className="product-preview-note">Representação visual dos materiais digitais incluídos no pacote. O acesso é entregue em arquivos digitais após a confirmação do PIX.</p>
+      <p className="product-preview-note">Materiais educativos. O método não promete atração ou resultados específicos; o foco é desenvolver habilidades de comunicação com respeito e reciprocidade.</p>
     </div>
   );
 }
