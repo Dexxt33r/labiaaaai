@@ -379,15 +379,16 @@ export default function Home() {
               <span className="accent">vira atitude.</span>
             </h2>
             <p className="body-copy">
-              Um material direto ao ponto, pensado para consultar, praticar e
-              aplicar. Sem enrolação, sem teoria vazia.
+              A Edição Premium reúne um manual completo, um programa de prática
+              diária, um banco de situações e um treinador de IA para simulações
+              e feedback. São materiais digitais para estudar e aplicar no seu ritmo.
             </p>
             <ul className="included-list">
-              <li><Check size={16} aria-hidden="true" /><span><strong>E-book Código da Lábia</strong> — os fundamentos de presença, abordagem e conversa.</span></li>
-              <li><Check size={16} aria-hidden="true" /><span><strong>Caderno de prática de 30 dias</strong> — exercícios e autoavaliação.</span></li>
-              <li><Check size={16} aria-hidden="true" /><span><strong>Caderno de situações</strong> — cenários do cotidiano e exemplos comentados.</span></li>
-              <li><Check size={16} aria-hidden="true" /><span><strong>Bônus: Simulador de Conversas com IA</strong> — material complementar para treinar situações e respostas.</span></li>
-              <li><Check size={16} aria-hidden="true" /><span><strong>Prompt Treinador de Conversas com IA</strong> — para simulações e feedback em um assistente compatível.</span></li>
+              <li><Check size={16} aria-hidden="true" /><span><strong>Manual principal — 8 páginas</strong> — método PONTE, presença, escuta, conversas digitais e presenciais, convites e limites.</span></li>
+              <li><Check size={16} aria-hidden="true" /><span><strong>Caderno de treinamento — 34 páginas</strong> — plano de 30 dias, fichas de prática e autoavaliação.</span></li>
+              <li><Check size={16} aria-hidden="true" /><span><strong>Manual de campo</strong> — 40 situações de Instagram, WhatsApp, eventos, rotina e conversas difíceis.</span></li>
+              <li><Check size={16} aria-hidden="true" /><span><strong>Treinador de conversas com IA</strong> — prompt para simulações, copiloto de mensagens e feedback estruturado.</span></li>
+              <li><Check size={16} aria-hidden="true" /><span><strong>Pesquisa e notas editoriais</strong> — referências utilizadas e limites do que a evidência permite afirmar.</span></li>
             </ul>
           </div>
 
