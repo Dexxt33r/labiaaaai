@@ -131,6 +131,11 @@ export default function LeadForm() {
         </div>
       ) : (
         <form className="checkout-form" onSubmit={submit}>
+          <div className="checkout-account-entry">
+            <p>Já tem conta ou comprou anteriormente?</p>
+            <GoogleSignInButton next="/conta" />
+            <span>ou continue como visitante</span>
+          </div>
           <div className="checkout-summary">
             <span>Código da Lábia · pacote completo</span>
             <strong>R$ 29,90</strong>
