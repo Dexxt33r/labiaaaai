@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { randomUUID } from "node:crypto";
 import { getSupabaseAdmin } from "@/lib/server/supabase-admin";
 import { createDeliveryToken, hashDeliveryToken } from "@/lib/server/delivery";
+import { createClient } from "@/lib/supabase/server";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -17,6 +18,11 @@ export async function POST(request: NextRequest) {
     const nome = String(body.nome ?? "").trim();
     const email = String(body.email ?? "").trim().toLowerCase();
     const whatsapp = String(body.whatsapp ?? "").trim();
+    const authClient = await createClient();
+    const { data: { user } } = await authClient.auth.getUser();
+    if (user && (!user.email || !user.email_confirmed_at || user.email.toLowerCase() !== email)) {
+      return NextResponse.json({ error: "Para vincular sua compra à conta, use o mesmo e-mail verificado do seu Google." }, { status: 400 });
+    }
 
     if (nome.length < 2 || nome.length > 100) return NextResponse.json({ error: "Informe um nome válido." }, { status: 400 });
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) return NextResponse.json({ error: "Informe um e-mail válido." }, { status: 400 });
