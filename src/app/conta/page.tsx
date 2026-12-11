@@ -16,6 +16,15 @@ export default async function AccountPage() {
   const admin = getSupabaseAdmin();
   if (!admin) throw new Error("Área de conta temporariamente indisponível.");
 
+  // Reivindica pedidos de visitante apenas quando o e-mail do Google foi verificado.
+  if (user.email && user.email_confirmed_at) {
+    const { error: linkError } = await admin.from("orders")
+      .update({ user_id: user.id })
+      .is("user_id", null)
+      .eq("email", user.email.toLowerCase());
+    if (linkError) console.error("Could not link verified-email purchases:", linkError.message);
+  }
+
   const [{ data: profile }, { data: orders, error }] = await Promise.all([
     admin.from("profiles").select("full_name,email,avatar_url").eq("id", user.id).maybeSingle(),
     admin.from("orders").select("id,nome,email,amount_cents,status,created_at,paid_at").eq("user_id", user.id).order("created_at", { ascending: false }),
