@@ -1,9 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { FormEvent, useEffect, useId, useRef, useState } from "react";
 import { trackFunnelEvent } from "@/lib/analytics";
 import { ArrowUpRight, CheckCircle2, Copy, Download, LoaderCircle, ShieldCheck } from "lucide-react";
-import GoogleSignInButton from "@/components/google-sign-in-button";
 
 type Checkout = {
   paymentId: string;
@@ -96,7 +96,7 @@ export default function LeadForm() {
     <div className="lead-form">
       <div className="form-head">
         <span>CHECKOUT SEGURO</span>
-        <span className="form-head-step">PurinCash · PIX</span>
+        <span className="form-head-step">NexusPag · PIX</span>
       </div>
 
       {state === "paid" && checkout ? (
@@ -113,7 +113,6 @@ export default function LeadForm() {
           <div className="pix-status"><span className="pulse" aria-hidden="true" /> Aguardando confirmação do PIX</div>
           <p className="pix-instruction">Escaneie o QR Code no aplicativo do seu banco ou copie o código abaixo.</p>
           {checkout.pix.qrCodeImage ? (
-            // PurinCash may return a base64 data URL or a hosted image.
             // eslint-disable-next-line @next/next/no-img-element
             <img className="pix-qr" src={checkout.pix.qrCodeImage} alt="QR Code PIX para pagamento" />
           ) : null}
@@ -132,8 +131,8 @@ export default function LeadForm() {
       ) : (
         <form className="checkout-form" onSubmit={submit}>
           <div className="checkout-account-entry">
-            <p>Já tem conta ou comprou anteriormente?</p>
-            <GoogleSignInButton next="/conta" />
+            <p>Já comprou anteriormente?</p>
+            <Link className="existing-customer-link" href="/login?next=/conta">Acesse sua conta</Link>
             <span>ou continue como visitante</span>
           </div>
           <div className="checkout-summary">
@@ -156,7 +155,7 @@ export default function LeadForm() {
             {state === "loading" ? <><LoaderCircle className="spin" size={18} aria-hidden="true" /> Gerando PIX...</> : <>Gerar PIX e garantir meu acesso <ArrowUpRight size={17} aria-hidden="true" /></>}
           </button>
           {error && <p className="form-error" role="alert" id={errorId}>{error}</p>}
-          <p className="form-terms"><ShieldCheck size={14} /> Pagamento processado pela PurinCash. O download é liberado após confirmação do pagamento.</p>
+          <p className="form-terms"><ShieldCheck size={14} /> Pagamento processado pela NexusPag. O download é liberado após confirmação segura do pagamento.</p>
         </form>
       )}
     </div>

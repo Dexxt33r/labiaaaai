@@ -452,7 +452,7 @@ export default function Home() {
             <a className="btn btn-primary full" href="#captura" data-track="offer">
               Quero destravar minhas conversas <ArrowUpRight size={17} aria-hidden="true" />
             </a>
-            <p className="price-safe">PIX processado pela PurinCash</p>
+            <p className="price-safe">PIX processado pela NexusPag</p>
             <div className="guarantee">
               <ShieldCheck size={22} aria-hidden="true" />
               <div>
@@ -476,7 +476,7 @@ export default function Home() {
               começa <span className="accent">aqui.</span>
             </h2>
             <p className="body-copy">
-              Preencha seus dados, gere seu PIX pela PurinCash e receba o pacote digital automaticamente após a confirmação do pagamento.
+              Preencha seus dados, gere seu PIX pela NexusPag e receba o pacote digital automaticamente após a confirmação do pagamento.
             </p>
             <div className="privacy">
               <ShieldCheck size={17} aria-hidden="true" />

@@ -16,7 +16,7 @@ export default async function AccountPage() {
   const admin = getSupabaseAdmin();
   if (!admin) throw new Error("Área de conta temporariamente indisponível.");
 
-  // Reivindica pedidos de visitante apenas quando o e-mail do Google foi verificado.
+  // Vincula compras de visitante somente quando o e-mail da conta foi confirmado.
   if (user.email && user.email_confirmed_at) {
     const { error: linkError } = await admin.from("orders")
       .update({ user_id: user.id })
@@ -52,7 +52,7 @@ export default async function AccountPage() {
       <section className="account-orders">
         <div className="account-section-heading"><div><p className="account-kicker">SEU HISTÓRICO</p><h2>Minhas compras</h2></div><ShoppingBag size={22}/></div>
         {!orders?.length ? (
-          <div className="account-empty"><LockKeyhole size={25}/><h3>Nenhuma compra vinculada ainda</h3><p>Se você já comprou, confira se entrou com o mesmo Google/e-mail informado no checkout. Compras confirmadas são vinculadas automaticamente.</p><Link className="account-buy-link" href="/#oferta">Conhecer o pacote · R$ 29,90</Link></div>
+          <div className="account-empty"><LockKeyhole size={25}/><h3>Nenhuma compra vinculada ainda</h3><p>Se você já comprou, entre com o mesmo e-mail informado no checkout. Compras com e-mail confirmado são vinculadas automaticamente.</p><Link className="account-buy-link" href="/#oferta">Conhecer o pacote · R$ 29,90</Link></div>
         ) : (
           <div className="account-order-list">
             {orders.map((order) => <article className="account-order" key={order.id}>
