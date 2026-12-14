@@ -130,15 +130,11 @@ export default function LeadForm() {
         </div>
       ) : (
         <form className="checkout-form" onSubmit={submit}>
-          <div className="checkout-account-entry">
-            <p>Já comprou anteriormente?</p>
-            <Link className="existing-customer-link" href="/login?next=/conta">Acesse sua conta</Link>
-            <span>ou continue como visitante</span>
-          </div>
-          <div className="checkout-summary">
-            <span>Código da Lábia · pacote completo</span>
-            <strong>R$ 29,90</strong>
-          </div>
+          <section className="checkout-product" aria-label="O que está incluído no Código da Lábia">
+            <div className="checkout-product-top"><div><span className="checkout-product-kicker">EDIÇÃO PREMIUM · ACESSO COMPLETO</span><h3>Código da Lábia</h3><p>Um pacote prático para desenvolver conversas presenciais e digitais com mais confiança.</p></div><strong className="checkout-product-price">R$ 29,90</strong></div>
+            <ul className="checkout-product-list"><li><CheckCircle2 size={15} /> Manual principal + método PONTE</li><li><CheckCircle2 size={15} /> Caderno de treinamento de 30 dias</li><li><CheckCircle2 size={15} /> 40 situações práticas para Instagram, WhatsApp e vida real</li><li><CheckCircle2 size={15} /> Treinador de conversas com IA</li></ul>
+            <div className="checkout-delivery"><Download size={16} /><span><b>Entrega digital imediata</b> após a confirmação do PIX. Acesso liberado na tela e link enviado ao seu e-mail.</span></div>
+          </section>
           <div className="field">
             <label htmlFor={nameId}>Seu nome</label>
             <input id={nameId} name="nome" autoComplete="name" placeholder="Como podemos te chamar?" minLength={2} maxLength={100} required />
@@ -155,7 +151,8 @@ export default function LeadForm() {
             {state === "loading" ? <><LoaderCircle className="spin" size={18} aria-hidden="true" /> Gerando PIX...</> : <>Gerar PIX e garantir meu acesso <ArrowUpRight size={17} aria-hidden="true" /></>}
           </button>
           {error && <p className="form-error" role="alert" id={errorId}>{error}</p>}
-          <p className="form-terms"><ShieldCheck size={14} /> Pagamento processado pela NexusPag. O download é liberado após confirmação segura do pagamento.</p>
+          <p className="form-terms"><ShieldCheck size={14} /> Pagamento processado com segurança pela NexusPag. Entrega automática após a confirmação do PIX.</p>
+          <p className="checkout-login-subtle">Já comprou? <Link className="existing-customer-link" href="/login?next=/conta">Acessar minha conta</Link></p>
         </form>
       )}
     </div>

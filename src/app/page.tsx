@@ -161,7 +161,7 @@ export default function Home() {
           </div>
           <div className="hero-proof">
             <span>
-              <ShieldCheck size={15} aria-hidden="true" /> Acesso digital
+              <ShieldCheck size={15} aria-hidden="true" /> Entrega imediata após confirmação do PIX
             </span>
             <span>
               <MessageCircle size={15} aria-hidden="true" /> Presencial + online
@@ -417,7 +417,7 @@ export default function Home() {
             </div>
             <div className="offer-checks">
               <span>
-                <Check size={16} aria-hidden="true" /> Acesso digital após confirmação do PIX
+                <Check size={16} aria-hidden="true" /> Entrega imediata após confirmação do PIX
               </span>
               <span>
                 <Check size={16} aria-hidden="true" /> 49 páginas em PDF + prompt de IA
@@ -441,7 +441,7 @@ export default function Home() {
             <div className="price" aria-label="29 reais e 90 centavos">
               <small>R$</small> 29<sup>,90</sup>
             </div>
-            <p className="price-caption">Uma única vez. Sem mensalidade. Acesso digital após a confirmação.</p>
+            <p className="price-caption">Pagamento único. Sem mensalidade. Entrega digital imediata após a confirmação do PIX.</p>
             <div className="price-value-list">
               <span><Check size={15} /> 4 materiais digitais</span>
               <span><Check size={15} /> Prompt de IA para ajudar nas conversas</span>
@@ -476,7 +476,7 @@ export default function Home() {
               começa <span className="accent">aqui.</span>
             </h2>
             <p className="body-copy">
-              Preencha seus dados, gere seu PIX pela NexusPag e receba o pacote digital automaticamente após a confirmação do pagamento.
+              Preencha seus dados, gere seu PIX pela NexusPag e tenha entrega digital imediata após a confirmação: acesso liberado na tela e link de download enviado ao seu e-mail.
             </p>
             <div className="privacy">
               <ShieldCheck size={17} aria-hidden="true" />
